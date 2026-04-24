@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finflow — Entrar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#0a0a0a;
+--surface:#111111;
+--border:#1e1e1e;
+--text:#f0f0f0;
+--muted:#5a5a5a;
+--accent:#3b82f6;
+--accent2:#10b981;
+--card:#151515;
+--green-start:#0d3d2e;
+--green-end:#0a2a1f;
+--error:#f87171;
+}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center}
+
+.wrapper{width:900px;height:560px;display:flex;border-radius:20px;overflow:hidden;border:1px solid var(--border);box-shadow:0 40px 80px rgba(0,0,0,.6)}
+
+.left{flex:0 0 340px;background:linear-gradient(145deg,var(--green-start),var(--green-end));position:relative;padding:48px 40px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.left::before{content:'';position:absolute;top:-60px;right:-60px;width:250px;height:250px;border-radius:50%;background:rgba(16,185,129,.08)}
+.left::after{content:'';position:absolute;bottom:-80px;left:-40px;width:200px;height:200px;border-radius:50%;background:rgba(16,185,129,.05)}
+.left-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:#a7f3d0}
+.left-logo span{color:#fff}
+.left-content h2{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;line-height:1.15;color:#fff;letter-spacing:-0.5px}
+.left-content p{margin-top:12px;color:rgba(255,255,255,.45);font-size:.82rem;line-height:1.6;font-weight:300}
+.steps{display:flex;flex-direction:column;gap:10px;margin-top:32px}
+.step{display:flex;align-items:center;gap:12px}
+.step-num{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:600;color:#fff;flex-shrink:0}
+.step-num.active{background:#fff;color:#0a2a1f}
+.step-label{font-size:.78rem;color:rgba(255,255,255,.5)}
+.step-label.active{color:#fff;font-weight:500}
+
+.right{flex:1;background:var(--card);padding:48px 44px;display:flex;flex-direction:column;justify-content:center}
+.form-header{margin-bottom:30px}
+.form-header h1{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;letter-spacing:-0.3px}
+.form-header p{color:var(--muted);font-size:.82rem;margin-top:5px}
+
+.oauth-btns{display:flex;gap:10px;margin-bottom:22px}
+.oauth-btn{flex:1;padding:10px;border:1px solid var(--border);border-radius:10px;background:none;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s}
+.oauth-btn:hover{border-color:var(--muted);color:var(--text)}
+.oauth-btn svg{width:14px;height:14px}
+
+.divider{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.divider span{font-size:.72rem;color:var(--muted)}
+.divider-line{flex:1;height:1px;background:var(--border)}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:.75rem;color:var(--muted);margin-bottom:6px}
+.form-group input{width:100%;padding:10px 14px;background:var(--surface);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.85rem;outline:none;transition:border-color .2s}
+.form-group input:focus{border-color:var(--accent)}
+.form-group input::placeholder{color:#3a3a3a}
+.form-group.pass-wrap{position:relative}
+.form-group.pass-wrap input{padding-right:40px}
+.toggle-pass{position:absolute;right:12px;bottom:10px;cursor:pointer;color:var(--muted);font-size:.8rem;background:none;border:none;color:var(--muted)}
+.hint{font-size:.7rem;color:var(--muted);margin-top:4px}
+
+.submit-btn{width:100%;padding:12px;background:var(--accent);border:none;border-radius:10px;color:#fff;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;cursor:pointer;margin-top:6px;transition:opacity .2s}
+.submit-btn:hover{opacity:.85}
+.submit-btn:disabled{opacity:.5;cursor:not-allowed}
+
+.switch-mode{text-align:center;margin-top:16px;font-size:.78rem;color:var(--muted)}
+.switch-mode a{color:var(--text);font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+.error-msg{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.2);border-radius:8px;padding:10px 14px;font-size:.78rem;color:var(--error);margin-bottom:14px;display:none}
+.error-msg.show{display:block}
+
+.tabs{display:flex;gap:0;margin-bottom:28px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:3px}
+.tab{flex:1;padding:8px;text-align:center;font-size:.82rem;cursor:pointer;border-radius:8px;transition:all .2s;color:var(--muted)}
+.tab.active{background:var(--border);color:var(--text);font-weight:500}
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+  <div class="left">
+    <div class="left-logo">Control<span>Cash</span></div>
+    <div class="left-content">
+      <h2>Comece com<br>a gente</h2>
+      <p>Siga esses passos para registrar ou acessar sua conta.</p>
+      <div class="steps" id="steps">
+        <div class="step">
+          <div class="step-num active" id="sn1">1</div>
+          <div class="step-label active" id="sl1">Acesse sua conta</div>
+        </div>
+        <div class="step">
+          <div class="step-num" id="sn2">2</div>
+          <div class="step-label" id="sl2">Configure o workspace</div>
+        </div>
+        <div class="step">
+          <div class="step-num" id="sn3">3</div>
+          <div class="step-label" id="sl3">Configure seu perfil</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="form-header">
+      <h1 id="form-title">Entrar na conta</h1>
+      <p id="form-sub">Insira seus dados para acessar o dashboard.</p>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="setMode('login')">Entrar</div>
+      <div class="tab" onclick="setMode('register')">Criar conta</div>
+    </div>
+
+    <div class="error-msg" id="err"></div>
+
+    <div id="form-login">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="l-email" placeholder="ex. joao@email.com">
+      </div>
+      <div class="form-group pass-wrap">
+        <label>Senha</label>
+        <input type="password" id="l-pass" placeholder="Digite sua senha">
+        <button class="toggle-pass" onclick="togglePass('l-pass',this)">👁</button>
+      </div>
+      <button class="submit-btn" id="login-btn" onclick="doLogin()">Entrar</button>
+      <div class="switch-mode">Não tem conta? <a onclick="setMode('register')">Criar conta</a></div>
+    </div>
+
+    <div id="form-register" style="display:none">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nome</label>
+          <input type="text" id="r-name" placeholder="ex. João">
+        </div>
+        <div class="form-group">
+          <label>Sobrenome</label>
+          <input type="text" id="r-lname" placeholder="ex. Silva">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="r-email" placeholder="ex. joao@email.com">
+      </div>
+      <div class="form-group pass-wrap">
+        <label>Senha</label>
+        <input type="password" id="r-pass" placeholder="Mínimo 8 caracteres">
+        <button class="toggle-pass" onclick="togglePass('r-pass',this)">👁</button>
+      </div>
+      <div class="hint">Deve ter pelo menos 8 caracteres.</div>
+      <button class="submit-btn" id="reg-btn" onclick="doRegister()" style="margin-top:14px">Criar conta</button>
+      <div class="switch-mode">Já tem conta? <a onclick="setMode('login')">Entrar</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = 'http://localhost:8080';
+
+function setMode(m){
+  const tabs=document.querySelectorAll('.tab');
+  if(m==='login'){
+    tabs[0].classList.add('active');tabs[1].classList.remove('active');
+    document.getElementById('form-login').style.display='block';
+    document.getElementById('form-register').style.display='none';
+    document.getElementById('form-title').textContent='Entrar na conta';
+    document.getElementById('form-sub').textContent='Insira seus dados para acessar o dashboard.';
+  } else {
+    tabs[1].classList.add('active');tabs[0].classList.remove('active');
+    document.getElementById('form-login').style.display='none';
+    document.getElementById('form-register').style.display='block';
+    document.getElementById('form-title').textContent='Criar conta';
+    document.getElementById('form-sub').textContent='Insira seus dados para criar sua conta.';
+  }
+  hideErr();
+}
+
+function showErr(msg){
+  const el=document.getElementById('err');
+  el.textContent=msg;el.classList.add('show');
+}
+function hideErr(){document.getElementById('err').classList.remove('show')}
+
+function togglePass(id,btn){
+  const el=document.getElementById(id);
+  el.type=el.type==='password'?'text':'password';
+  btn.textContent=el.type==='password'?'👁':'🙈';
+}
+
+function setLoading(id,val){
+  const btn=document.getElementById(id);
+  btn.disabled=val;
+  btn.textContent=val?(id==='login-btn'?'Entrando...':'Criando conta...'):(id==='login-btn'?'Entrar':'Criar conta');
+}
+
+async function doLogin(){
+  hideErr();
+  const email=document.getElementById('l-email').value.trim();
+  const pass=document.getElementById('l-pass').value;
+  if(!email||!pass){showErr('Preencha todos os campos.');return;}
+  setLoading('login-btn',true);
+  try{
+    const r=await fetch(`${API}/auth/login`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pass})});
+    const d=await r.json();
+    if(!r.ok)throw new Error(d.message||'Credenciais inválidas.');
+    localStorage.setItem('ff_token',d.token);
+    localStorage.setItem('ff_user',JSON.stringify({name:d.name||email.split('@')[0],email}));
+    window.location.href='dashboard.html';
+  }catch(e){showErr(e.message);}
+  setLoading('login-btn',false);
+}
+
+async function doRegister(){
+  hideErr();
+  const name=document.getElementById('r-name').value.trim();
+  const lname=document.getElementById('r-lname').value.trim();
+  const email=document.getElementById('r-email').value.trim();
+  const pass=document.getElementById('r-pass').value;
+  if(!name||!email||!pass){showErr('Preencha todos os campos.');return;}
+  if(pass.length<8){showErr('A senha deve ter pelo menos 8 caracteres.');return;}
+  setLoading('reg-btn',true);
+  try{
+    const r=await fetch(`${API}/auth/register`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:`${name} ${lname}`.trim(),email,password:pass})});
+    const d=await r.json();
+    if(!r.ok)throw new Error(d.message||'Erro ao criar conta.');
+    localStorage.setItem('ff_token',d.token);
+    localStorage.setItem('ff_user',JSON.stringify({name:d.name||name,email}));
+    window.location.href='dashboard.html';
+  }catch(e){showErr(e.message);}
+  setLoading('reg-btn',false);
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){const login=document.getElementById('form-login');if(login.style.display!=='none')doLogin();else doRegister();}});
+</script>
+</body>
+</html>
